@@ -24,3 +24,4 @@ Checkpoint 4: `./scripts/benchmark_checkpoint4.ps1 -Variant baseline -Runs 3` tr
 
 - Kết quả: `docs/checkpoint2_report.md`
 - Kết quả: `reports/checkpoint3.md`
+- Kết quả: `reports/checkpoint4.md`
