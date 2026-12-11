@@ -1,6 +1,6 @@
 # Báo cáo Checkpoint 2
 
-Ngày chạy: 23/10/2026. Nhóm/thành viên: chưa được cung cấp. Các thông tin nhân sự và lịch nộp cần nhóm bổ sung trước khi nộp; không tự gán owner hoặc deadline.
+Ngày chạy: 23/10/2026. Báo cáo này ghi lại kết quả kỹ thuật của lần chạy đó.
 
 ## 1. Đề tài và checkpoint
 
@@ -49,7 +49,7 @@ Spark đã đọc run đầu tiên: count **3.475.226**, schema **20 cột**, hi
 
 Sample dẫn xuất **1.000 dòng**: data/sample/tlc_yellow_2025-01_1000.parquet. Snapshot cha được ghi trong metadata/rerun_verification.json; sample không phải raw nguyên bản hoặc mẫu ngẫu nhiên đại diện.
 
-## 6. Rerun, lỗi và next action
+## 6. Chạy lại, lỗi và hướng tiếp theo
 
 Ba lần chạy tạo ba run khác nhau, cùng checksum vì nguồn không đổi. Không overwrite và không cộng ba snapshot thành dữ liệu gấp ba. Đọc một manifest cụ thể cho phân tích.
 
@@ -60,13 +60,13 @@ Hai lỗi thực tế đã ghi nhận:
 
 Test tự động: **5 test PASS**, gồm giữ bytes và ba run, phản hồi rỗng/sai/header-only, Parquet đóng handle trước rename, lỗi mạng tạo failed manifest, Parquet hỏng/rỗng bị từ chối. Evidence: logs/tests.txt.
 
-Không còn blocker kỹ thuật cho chuỗi đã chạy trên máy này. Chưa kiểm chứng setup sạch trên máy thứ hai hoặc nhánh tải Python fallback 3.12.10. Raw lớn bị Git ignore nên máy clone phải tải lại; sample nhỏ được lưu trong repo. Nhóm cần điền thành viên/owner/deadline thật và diễn tập thuyết trình tối đa 4 phút.
+Chuỗi ingest và kiểm tra raw đã chạy trên máy phát triển. Chưa kiểm chứng setup sạch trên máy thứ hai hoặc nhánh tải Python fallback 3.12.10. Các commit công bố sau này chứa raw lịch sử, nên checkout GitHub hiện nay có thể kiểm tra snapshot cũ mà không phải tải lại. Các run mới vẫn được Git ignore; sample nhỏ được lưu trong repo.
 
-Buổi 7: dùng một snapshot TLC để học DataFrame/Spark SQL; kiểm tra schema, timestamp, giá cước và ngoại lệ trước khi làm phân tích nhu cầu theo giờ/khu vực. Không coi toàn bộ timestamp trong file tháng là chắc chắn thuộc tháng đó.
+Hướng tiếp theo tại thời điểm Checkpoint 2: chọn một snapshot TLC cho Spark SQL, kiểm tra schema, timestamp, giá cước và ngoại lệ trước khi tính nhu cầu theo giờ/khu vực. File tháng vẫn có thể chứa pickup timestamp ngoài tháng, nên bước lọc phạm vi phải được đo và ghi bằng chứng.
 
 ## Exit ticket
 
 1. Lệnh kiểm tra môi trường: `./scripts/run.ps1 src/env_check.py` (wrapper thiết lập JAVA_HOME và Python; script gốc vẫn là src/env_check.py).
 2. Snapshot: URL tháng + thời điểm ingest UTC + run ID + SHA-256, ghi cùng bytes và destination trong manifest.
 3. Chạy 3 lần: 3 thư mục riêng; source không đổi có hash giống nhau; không ghi đè raw cũ.
-4. Rủi ro trước Buổi 7: khác môi trường máy thành viên và schema/ngoại lệ dữ liệu. Owner/deadline chờ nhóm xác định.
+4. Rủi ro trước Buổi 7: khác môi trường chạy và schema/ngoại lệ dữ liệu; kiểm lại hash nguồn và chất lượng dữ liệu trước khi phân tích.

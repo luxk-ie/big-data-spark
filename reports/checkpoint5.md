@@ -23,6 +23,8 @@ Windows hiện tại thiếu `winutils.exe` cho Spark Hadoop writer. Spark thự
 
 Storage saving = `(364183929 - 55512888) / 364183929 × 100` ≈ **84,76%**. Speedup = `0,720867 / 0,185453` ≈ **3,89×** trong phép đo này. Phép so sánh bao gồm khác biệt codec và định dạng; OS cache không kiểm soát, local mode không đại diện cluster. Không suy ra riêng ảnh hưởng của Parquet hay tốc độ khi dữ liệu tăng 100 lần.
 
-## Bàn giao còn lại
+## Hướng tiếp theo
 
-**PENDING:** điền người phụ trách sau khi nhóm chốt thay đổi; diễn tập theo kịch bản 6 phút, exit ticket và nộp bài. Slide đã ghi commit `d6eb9ca`; người phụ trách còn `PENDING`. Bằng chứng gọn đã commit; raw và output lớn không đưa vào Git.
+**PROPOSED:** thử thêm các tháng TLC để đo kích thước Silver, số file và thời gian truy vấn trước khi chọn cách partition. Dùng cùng một truy vấn và ghi riêng thời gian đọc, shuffle, số dòng và checksum output cho mỗi phương án. Nếu Serving cần nhiều kiểu truy vấn, đo trên các truy vấn đó trước khi chọn bảng tổng hợp mới. Các đề xuất này chưa được triển khai hoặc đo.
+
+Lần đo trên một tháng chỉ chứng minh kết quả ở môi trường local đã ghi trên; dữ liệu và bằng chứng của lần chạy nằm trong `evidence/checkpoint5/`.

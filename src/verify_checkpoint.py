@@ -13,14 +13,20 @@ def main():
         meta = json.loads(file.read_text(encoding="utf-8"))
         if meta["status"] != "success":
             continue
-        path = Path(meta["destination"])
+        recorded = Path(meta["destination"])
+        path = recorded if recorded.is_file() else file.parent / recorded.name
+        assert path.is_file(), f"Raw file missing: {path}"
         with path.open("rb") as stream:
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
         assert digest == meta["sha256"] and path.stat().st_size == meta["bytes"] > 0
         results.append({"manifest": str(file.relative_to(ROOT)), "bytes": meta["bytes"], "sha256": digest,
                         "rows": meta["rows"], "run_id": file.parent.name})
     assert len(results) >= 3, "Need three successful real ingestion runs"
-    with pq.ParquetFile(Path(json.loads((ROOT / results[0]["manifest"]).read_text())["destination"])) as parquet:
+    first_manifest = ROOT / results[0]["manifest"]
+    first_meta = json.loads(first_manifest.read_text(encoding="utf-8"))
+    recorded = Path(first_meta["destination"])
+    first_raw = recorded if recorded.is_file() else first_manifest.parent / recorded.name
+    with pq.ParquetFile(first_raw) as parquet:
         batch = next(parquet.iter_batches(batch_size=1000))
         import pyarrow as pa
         sample = ROOT / "data/sample/tlc_yellow_2025-01_1000.parquet"

@@ -2,6 +2,10 @@
 
 Pipeline PySpark `local[*]` cho dữ liệu **NYC TLC Yellow Taxi tháng 01/2025**. Chương trình tải một snapshot Parquet nguyên bản, ghi manifest chứa SHA-256, kiểm tra input, join với Taxi Zone Lookup và tạo Gold Parquet có grain `(pickup_date, pickup_hour, pickup_borough)` với KPI `trip_count`.
 
+## Các mốc đã công bố
+
+Hướng dẫn chạy riêng cho từng mốc: [Checkpoint 2](checkpoints/checkpoint-2/README.md), [Checkpoint 3](checkpoints/checkpoint-3/README.md), [Checkpoint 4](checkpoints/checkpoint-4/README.md), [Checkpoint 5](checkpoints/checkpoint-5/README.md). Các tag cũ giữ nguyên; bản sửa sau kiểm tra được ghi ở commit mới.
+
 ## Checkpoint 4: benchmark và tối ưu
 
 **VERIFIED trên snapshot 01/2025, một máy.** Baseline median **23,884 s** (3 run); batch optimized đầu median **23,217 s** (giảm 2,79%). Cặp batch đo bổ sung gần thời điểm cho baseline **25,250 s** và optimized **20,951 s** (giảm 17,03%). Đợt optimized ngày 20/11/2026 có median **20,191 s** (3 run), không có baseline cùng ngày. Mỗi batch bỏ một warm-up; các mức giảm chỉ áp dụng cho đúng cặp đo và điều kiện tương ứng.
@@ -31,7 +35,7 @@ Lệnh ghi mỗi lần chạy vào thư mục UTC riêng dưới `data/processed
 ./scripts/run.ps1 src/env_check.py
 ```
 
-Repo đã có raw snapshot 01/2025 và Gold của các lần chạy đã kiểm chứng. Chạy pipeline với **một manifest success** có sẵn:
+Các commit lịch sử đã chứa raw snapshot 01/2025 và Gold của các lần chạy cũ. Chạy pipeline với **một manifest success** có sẵn:
 
 ```powershell
 $manifest = (Resolve-Path 'data/raw/nyc_tlc_yellow/ingest_date=2026-10-23/run_20261023T085112919770Z_3632e145/manifest.json').Path
@@ -59,7 +63,7 @@ Pipeline dùng Python 3.12, Java 17, PySpark 3.5.8 và PyArrow 19.0.1; dependenc
 - `data/sample/` chỉ là 1.000 dòng dẫn xuất để kiểm tra nhỏ, **không đại diện** cho toàn tháng. `metadata/` ghi nguồn và checksum.
 - `docs/` lưu kiến trúc, kế hoạch, roadmap và yêu cầu giảng viên đã đối chiếu; `reports/` lưu báo cáo Checkpoint 2, Checkpoint 3 và quy trình thực hiện.
 
-Các đường dẫn tuyệt đối trong evidence/log là dấu vết của máy đã chạy. Repo có cả raw và processed lịch sử để xem, kiểm hash và chạy lại pipeline; các output version cũ không tự cập nhật khi code thay đổi. Có một run ingest lỗi giữ file `.parquet.part` và manifest failed để bảo toàn lịch sử, không dùng run này làm input. Các script kiểm tra raw phụ trợ cũ dùng đường dẫn tuyệt đối trong manifest; trên máy clone hãy chạy pipeline theo lệnh trên hoặc ingest một run mới trước khi dùng các script đó.
+Các đường dẫn tuyệt đối trong evidence/log là dấu vết của máy đã chạy. Repo có cả raw và processed lịch sử để xem, kiểm hash và chạy lại pipeline; các output version cũ không tự cập nhật khi code thay đổi. Có một run ingest lỗi giữ file `.parquet.part` và manifest failed để bảo toàn lịch sử, không dùng run này làm input. `inspect_raw.py` và `verify_checkpoint.py` nay dùng file nằm cạnh manifest nếu đường dẫn gốc không còn tồn tại sau khi clone.
 
 `evidence/checkpoint3/slide_validation.json` là kết quả kiểm tra phiên bản slide **6 trang trước đó**; báo cáo PowerPoint hiện tại đã được chỉnh thành 7 trang. Không dùng file validation cũ để xác nhận bố cục slide hiện tại.
 
