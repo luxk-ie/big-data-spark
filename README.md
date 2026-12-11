@@ -68,3 +68,5 @@ Các đường dẫn tuyệt đối trong evidence/log là dấu vết của má
 `evidence/checkpoint3/slide_validation.json` là kết quả kiểm tra phiên bản slide **6 trang trước đó**; báo cáo PowerPoint hiện tại đã được chỉnh thành 7 trang. Không dùng file validation cũ để xác nhận bố cục slide hiện tại.
 
 Nguồn dữ liệu: [NYC Taxi and Limousine Commission](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page). Lookup là dataset join; không dùng dữ liệu khách hàng giả của StarterKit.
+
+File trình chiếu và Word được lưu ngoài Git. Các tag checkpoint đã được viết lại để áp dụng quy tắc này; SHA commit cũ ghi trong một số bằng chứng là dấu vết lịch sử, còn `code_sha256` và tag hiện tại dùng để đối chiếu code.

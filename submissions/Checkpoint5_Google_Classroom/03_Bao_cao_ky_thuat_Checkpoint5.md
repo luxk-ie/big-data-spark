@@ -1,6 +1,6 @@
 # Báo cáo Checkpoint 5: Storage và Serving
 
-Nhóm 13 dùng NYC TLC Yellow Taxi 01/2025 để trả lời câu hỏi: số chuyến đón khách thay đổi theo ngày, giờ và borough như thế nào? Pipeline, truy vấn và benchmark đã chạy trên toàn bộ snapshot ngày 08/12/2026 (VERIFIED). Commit kỹ thuật Checkpoint 5 `d6eb9ca` đã push GitHub; phân công thành viên, pitch và nộp bài còn PENDING. Yêu cầu đối chiếu theo `BigData_DoAn5_Brief_Checkpoint5_Template.docx` §2–§12 và `BigData_DoAn5_Checkpoint5_Report_Template.pptx` slide 1–6.
+Nhóm 13 dùng NYC TLC Yellow Taxi 01/2025 để trả lời câu hỏi: số chuyến đón khách thay đổi theo ngày, giờ và borough như thế nào? Pipeline, truy vấn và benchmark đã chạy trên toàn bộ snapshot ngày 08/12/2026 (VERIFIED). Commit kỹ thuật Checkpoint 5 hiện là `b790d1f` sau khi dọn lịch sử Git; pitch và nộp bài còn PENDING. Yêu cầu đối chiếu theo `BigData_DoAn5_Brief_Checkpoint5_Template.docx` §2–§12 và `BigData_DoAn5_Checkpoint5_Report_Template.pptx` slide 1–6.
 
 ## 1. Kiến trúc và lựa chọn lưu trữ
 

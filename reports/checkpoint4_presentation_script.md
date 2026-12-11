@@ -1,6 +1,6 @@
 # Kịch bản trình bày Checkpoint 4
 
-**Nhóm 13 — Nguyễn Phú Vinh.** Trạng thái: **PROPOSED** lời thoại, chưa đo thời lượng khi diễn tập. Dùng cùng [báo cáo PowerPoint](Checkpoint4_Report.pptx); mục tiêu tối đa **4 phút** theo `BigData_DoAn4_Brief_Checkpoint4_Template.docx` §1 và bài giảng Buổi 10 slide 24, 29. Số liệu lấy từ `reports/benchmark.csv`, `reports/checkpoint4.md` và `evidence/checkpoint4/`.
+**Nhóm 13 — Nguyễn Phú Vinh.** Trạng thái: **PROPOSED** lời thoại, chưa đo thời lượng khi diễn tập. Bản PowerPoint lưu ngoài Git; mục tiêu tối đa **4 phút** theo `BigData_DoAn4_Brief_Checkpoint4_Template.docx` §1 và bài giảng Buổi 10 slide 24, 29. Số liệu lấy từ `reports/benchmark.csv`, `reports/checkpoint4.md` và `evidence/checkpoint4/`.
 
 ## Bài nói chính
 

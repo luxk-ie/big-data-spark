@@ -10,6 +10,8 @@ AGENTS.md
 INSTRUCTIONS.md
 __pycache__/
 *.pyc
+*.pptx
+*.docx
 .env
 # Raw/processed history is committed intentionally; ignore newly generated runs.
 data/raw/

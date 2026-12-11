@@ -1,6 +1,6 @@
 # Báo cáo Đồ án 4 — Benchmark và tối ưu pipeline
 
-**Nhóm 13 — Nguyễn Phú Vinh.** Trạng thái kỹ thuật: **VERIFIED** trên NYC TLC Yellow Taxi 01/2025; đo ban đầu ngày 16/11/2026, đo lại optimized ngày 20/11/2026. Tag GitHub `checkpoint4-baseline` (`0721228`) giữ cùng SHA-256 code với commit đo gốc `e4dc1f0`; code optimized trên GitHub ở `7c9f499` giữ cùng SHA-256 với commit đo gốc `afdbdce`; quyết định **KEEP**. Bản trình chiếu theo mẫu giảng viên: `reports/Checkpoint4_Report.pptx` (6 slide, số đo thật). Pitch trên lớp vẫn **PENDING**.
+**Nhóm 13 — Nguyễn Phú Vinh.** Trạng thái kỹ thuật: **VERIFIED** trên NYC TLC Yellow Taxi 01/2025; đo ban đầu ngày 16/11/2026, đo lại optimized ngày 20/11/2026. Tag GitHub `checkpoint4-baseline` giữ cùng SHA-256 code với commit đo gốc `e4dc1f0`; code optimized giữ cùng SHA-256 với commit đo gốc `afdbdce`; quyết định **KEEP**. Bản trình chiếu 6 slide theo mẫu giảng viên lưu ngoài Git. Pitch trên lớp vẫn **PENDING**.
 
 ## A. Baseline
 

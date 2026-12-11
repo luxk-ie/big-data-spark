@@ -1,6 +1,6 @@
 # Báo cáo Checkpoint 5 — Storage và Serving
 
-Trạng thái kỹ thuật **VERIFIED** trên full snapshot Yellow Taxi 01/2025 ngày 08/12/2026. Sáu slide theo template tại `reports/Checkpoint5_Report_Detailed.pptx` đã tạo và kiểm tra; kịch bản trình bày ở `reports/checkpoint5_presentation_script.md`. Commit `d6eb9ca` đã push GitHub; pitch và nộp bài **PENDING**. Nguồn yêu cầu: `BigData_DoAn5_Brief_Checkpoint5_Template.docx` §2–§12 và slide Buổi 12 số 3–30.
+Trạng thái kỹ thuật **VERIFIED** trên full snapshot Yellow Taxi 01/2025 ngày 08/12/2026. Sáu slide theo template đã tạo và kiểm tra, hiện lưu ngoài Git; kịch bản trình bày ở `reports/checkpoint5_presentation_script.md`. Commit kỹ thuật Checkpoint 5 hiện là `b790d1f` sau khi dọn lịch sử Git; pitch và nộp bài **PENDING**. Nguồn yêu cầu: `BigData_DoAn5_Brief_Checkpoint5_Template.docx` §2–§12 và slide Buổi 12 số 3–30.
 
 ## Kiến trúc và quyết định
 
