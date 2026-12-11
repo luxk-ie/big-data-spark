@@ -1,6 +1,21 @@
 # Kiến trúc project Big Data
 
-Trạng thái: Checkpoint 3 đã có `src/pipeline_tlc.py` và lookup snapshot; số liệu full run xem `reports/checkpoint3.md`. Các nhánh sau Checkpoint 3 là hướng phát triển, chưa triển khai.
+## Checkpoint 5 — Storage và Serving
+
+**VERIFIED ngày 08/12/2026:** `src/checkpoint5.py` xác minh đúng một manifest TLC và lookup hash, dựng Silver Parquet một dòng trên mỗi pickup trong tháng, rồi Gold Parquet grain `(pickup_date, pickup_hour, pickup_borough)` với `trip_count`. Spark SQL đọc Gold để trả top borough theo ngày; kết quả đối chiếu với Silver. Hai build riêng từ cùng raw được so dữ liệu logic. CSV và Parquet từ Silver được đo trên cùng truy vấn. Sơ đồ và số liệu tại `reports/checkpoint5.md`, evidence gọn tại `evidence/checkpoint5/`.
+
+```mermaid
+flowchart LR
+  B[Bronze TLC raw + manifest] --> S[Silver Parquet, một chuyến trong tháng]
+  Z[Taxi Zone Lookup] --> S
+  S --> G[Gold Parquet, ngày × giờ × borough]
+  G --> Q[Spark SQL Serving]
+  S --> C[CSV và Parquet benchmark]
+```
+
+Silver không partition thư mục ở snapshot một tháng; file layout và giới hạn small files được ghi trong báo cáo. Mỗi lần chạy tạo output riêng dưới `data/processed/checkpoint5/`, giữ Bronze bất biến. Trên Windows, PyArrow ghi file do Spark Hadoop writer cần `winutils.exe`; Spark vẫn đọc file và chạy các phép biến đổi/truy vấn. Không coi output replacement là thao tác nguyên tử.
+
+Trạng thái: Checkpoint 3–5 đã có code và bằng chứng chạy; xem báo cáo từng checkpoint trong `reports/`.
 
 ## Hiện trạng có bằng chứng
 

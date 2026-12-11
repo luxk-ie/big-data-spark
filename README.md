@@ -14,6 +14,16 @@ Bottleneck được xác nhận là phép kiểm duplicate toàn dòng: median *
 
 Lệnh trên gọi `scripts/run.ps1` cho từng Spark process và ghi mỗi run vào `reports/benchmark.csv`. Xem [báo cáo](reports/checkpoint4.md), [nhật ký thí nghiệm](reports/experiment-log.md) và [kịch bản trình bày](reports/checkpoint4_presentation_script.md). Tag `checkpoint4-baseline` và `checkpoint4-optimized` đánh dấu hai phiên bản công bố; SHA-256 code trong CSV xác nhận đúng bytes đã benchmark. Raw/processed **mới** sau khi clone không tự được commit; repo vẫn giữ các snapshot lịch sử đã công bố ở Checkpoint 2/3.
 
+## Checkpoint 5: Storage và Serving
+
+Chạy từ root repo sau `scripts/setup.ps1`. Chỉ định **một** manifest `success` của Yellow Taxi 01/2025; nếu chưa có raw trên máy này, ingest trước. Spark 3.5.8 chạy `local[*]` qua `scripts/run.ps1`; PyArrow 19.0.1 ghi file vì môi trường Windows hiện tại thiếu `winutils.exe` cho Hadoop writer.
+
+```powershell
+./scripts/run.ps1 -Script '-m' -ScriptArgs @('src.checkpoint5', '--manifest', 'data/raw/nyc_tlc_yellow/ingest_date=2026-10-23/run_20261023T085112919770Z_3632e145/manifest.json')
+```
+
+Lệnh ghi mỗi lần chạy vào thư mục UTC riêng dưới `data/processed/checkpoint5/`. Output gồm `silver/`, `gold/`, bản build rerun, `serving.json`, `quality.json`, `benchmark.csv` và hai plan. Không append hoặc ghi đè raw. Silver không partition vật lý cho snapshot một tháng; truy vấn mẫu lọc ngày và tổng hợp borough. Benchmark so CSV không nén với Parquet Snappy trên cùng dữ liệu Silver, 3 lần mỗi định dạng sau warm-up. Không xem kết quả local là benchmark cluster. Xem `docs/checkpoint5_requirements.md` và `reports/checkpoint5.md`.
+
 ## Chạy trên Windows (PowerShell)
 
 ```powershell

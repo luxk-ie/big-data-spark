@@ -1,0 +1,4 @@
+pickup,pickup_date,pickup_hour,pickup_borough,zone_status
+2025-01-01 00:18:38,2025-01-01,0,Manhattan,matched
+2025-01-01 00:32:40,2025-01-01,0,Manhattan,matched
+2025-01-01 00:44:04,2025-01-01,0,Manhattan,matched
