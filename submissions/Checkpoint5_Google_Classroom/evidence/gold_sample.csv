@@ -1,0 +1,6 @@
+pickup_date,pickup_hour,pickup_borough,trip_count
+2025-01-01,0,Bronx,42
+2025-01-01,0,Brooklyn,237
+2025-01-01,0,Manhattan,6560
+2025-01-01,0,N/A,1
+2025-01-01,0,Queens,486

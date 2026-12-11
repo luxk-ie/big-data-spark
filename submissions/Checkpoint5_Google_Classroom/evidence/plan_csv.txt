@@ -1,0 +1,51 @@
+== Physical Plan ==
+AdaptiveSparkPlan (8)
++- TakeOrderedAndProject (7)
+   +- HashAggregate (6)
+      +- Exchange (5)
+         +- HashAggregate (4)
+            +- Project (3)
+               +- Filter (2)
+                  +- Scan csv  (1)
+
+
+(1) Scan csv
+Output [2]: [pickup_date#707, pickup_borough#710]
+Batched: false
+Location: InMemoryFileIndex [file:/C:/Users/ACER/Documents/Coding/big-data-spark/data/processed/checkpoint5/raw_9af277e4c0d3_zone_1a99e1050922/20261208T101749526952Z/benchmark_csv/part-00000.csv]
+PushedFilters: [IsNotNull(pickup_date), EqualTo(pickup_date,2025-01-01)]
+ReadSchema: struct<pickup_date:date,pickup_borough:string>
+
+(2) Filter
+Input [2]: [pickup_date#707, pickup_borough#710]
+Condition : (isnotnull(pickup_date#707) AND (pickup_date#707 = 2025-01-01))
+
+(3) Project
+Output [1]: [pickup_borough#710]
+Input [2]: [pickup_date#707, pickup_borough#710]
+
+(4) HashAggregate
+Input [1]: [pickup_borough#710]
+Keys [1]: [pickup_borough#710]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#746L]
+Results [2]: [pickup_borough#710, count#747L]
+
+(5) Exchange
+Input [2]: [pickup_borough#710, count#747L]
+Arguments: hashpartitioning(pickup_borough#710, 200), ENSURE_REQUIREMENTS, [plan_id=1890]
+
+(6) HashAggregate
+Input [2]: [pickup_borough#710, count#747L]
+Keys [1]: [pickup_borough#710]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#742L]
+Results [2]: [pickup_borough#710, count(1)#742L AS trip_count#743L]
+
+(7) TakeOrderedAndProject
+Input [2]: [pickup_borough#710, trip_count#743L]
+Arguments: 10, [trip_count#743L DESC NULLS LAST, pickup_borough#710 ASC NULLS FIRST], [pickup_borough#710, trip_count#743L]
+
+(8) AdaptiveSparkPlan
+Output [2]: [pickup_borough#710, trip_count#743L]
+Arguments: isFinalPlan=false

@@ -1,6 +1,6 @@
 # Báo cáo Checkpoint 5 — Storage và Serving
 
-Trạng thái kỹ thuật **VERIFIED** trên full snapshot Yellow Taxi 01/2025 ngày 08/12/2026. Sáu slide theo template tại `reports/Checkpoint5_Report_Detailed.pptx` đã tạo và kiểm tra; kịch bản trình bày ở `reports/checkpoint5_presentation_script.md`. Pitch, commit và nộp bài **PENDING**. Nguồn yêu cầu: `BigData_DoAn5_Brief_Checkpoint5_Template.docx` §2–§12 và slide Buổi 12 số 3–30.
+Trạng thái kỹ thuật **VERIFIED** trên full snapshot Yellow Taxi 01/2025 ngày 08/12/2026. Sáu slide theo template tại `reports/Checkpoint5_Report_Detailed.pptx` đã tạo và kiểm tra; kịch bản trình bày ở `reports/checkpoint5_presentation_script.md`. Commit `d6eb9ca` đã push GitHub; pitch và nộp bài **PENDING**. Nguồn yêu cầu: `BigData_DoAn5_Brief_Checkpoint5_Template.docx` §2–§12 và slide Buổi 12 số 3–30.
 
 ## Kiến trúc và quyết định
 
@@ -25,4 +25,4 @@ Storage saving = `(364183929 - 55512888) / 364183929 × 100` ≈ **84,76%**. Spe
 
 ## Bàn giao còn lại
 
-**PENDING:** điền commit và người phụ trách sau khi nhóm chốt thay đổi; diễn tập theo kịch bản 6 phút, exit ticket và nộp bài. Slide đã ghi `PENDING` tại các vị trí này. Bằng chứng gọn sẵn để commit; raw và output lớn không đưa vào Git.
+**PENDING:** điền người phụ trách sau khi nhóm chốt thay đổi; diễn tập theo kịch bản 6 phút, exit ticket và nộp bài. Slide đã ghi commit `d6eb9ca`; người phụ trách còn `PENDING`. Bằng chứng gọn đã commit; raw và output lớn không đưa vào Git.

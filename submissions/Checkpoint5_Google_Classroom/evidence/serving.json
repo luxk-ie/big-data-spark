@@ -1,0 +1,38 @@
+{
+  "sql": "SELECT pickup_borough, SUM(trip_count) AS trip_count\n                 FROM pickup_demand WHERE pickup_date = DATE '2025-01-01'\n                 GROUP BY pickup_borough ORDER BY trip_count DESC, pickup_borough LIMIT 10",
+  "snapshot_sha256": "9af277e4c0d3f9deb30644da822981e1e7df6af58313170fd3aa8a474485488a",
+  "rows": [
+    {
+      "pickup_borough": "Manhattan",
+      "trip_count": 74690
+    },
+    {
+      "pickup_borough": "Queens",
+      "trip_count": 10981
+    },
+    {
+      "pickup_borough": "Brooklyn",
+      "trip_count": 3405
+    },
+    {
+      "pickup_borough": "Bronx",
+      "trip_count": 793
+    },
+    {
+      "pickup_borough": "Unknown",
+      "trip_count": 166
+    },
+    {
+      "pickup_borough": "N/A",
+      "trip_count": 117
+    },
+    {
+      "pickup_borough": "EWR",
+      "trip_count": 21
+    },
+    {
+      "pickup_borough": "Staten Island",
+      "trip_count": 15
+    }
+  ]
+}
