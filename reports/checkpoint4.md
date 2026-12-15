@@ -1,6 +1,6 @@
 # Báo cáo Đồ án 4 — Benchmark và tối ưu pipeline
 
-Đã đo trên NYC TLC Yellow Taxi 01/2025; đo ban đầu ngày 16/11/2026, đo lại optimized ngày 20/11/2026. Tag GitHub `checkpoint4-baseline` (`0721228`) giữ cùng SHA-256 code với commit đo gốc `e4dc1f0`; code optimized trên GitHub ở `7c9f499` giữ cùng SHA-256 với commit đo gốc `afdbdce`; quyết định **KEEP**.
+Đã đo trên NYC TLC Yellow Taxi 01/2025; đo ban đầu ngày 16/11/2026, đo lại optimized ngày 20/11/2026. Tag GitHub `checkpoint4-baseline` giữ cùng SHA-256 code với commit đo gốc `e4dc1f0`; code optimized giữ cùng SHA-256 với commit đo gốc `afdbdce`; quyết định **KEEP**.
 
 ## A. Baseline
 

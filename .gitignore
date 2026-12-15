@@ -3,15 +3,24 @@
 .report-build/
 .agents/
 .codex/
-.agents/
-.codex/
 .archify/
 AGENTS.md
 INSTRUCTIONS.md
 __pycache__/
 *.pyc
+*.pptx
+*.docx
 .env
-# Raw/processed history is committed intentionally; ignore newly generated runs.
+# Chỉ giữ các file trong commit checkpoint; output và tài liệu nộp ở máy cục bộ.
+/submissions/
+/reports/checkpoint5.md
+/evidence/checkpoint5/
+/reports/*presentation_script.md
+/reports/quy_trinh_du_an_big_data.md
+/docs/*
+!/docs/checkpoint2_report.md
+/evidence/checkpoint3/slide_images/
+/evidence/checkpoint3/slide_validation.json
 data/raw/
 data/processed/
 spark-warehouse/

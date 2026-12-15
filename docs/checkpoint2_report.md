@@ -49,17 +49,17 @@ Spark đã đọc run đầu tiên: count **3.475.226**, schema **20 cột**, hi
 
 Sample dẫn xuất **1.000 dòng**: data/sample/tlc_yellow_2025-01_1000.parquet. Snapshot cha được ghi trong metadata/rerun_verification.json; sample không phải raw nguyên bản hoặc mẫu ngẫu nhiên đại diện.
 
-## 6. Rerun, lỗi và next action
+## 6. Chạy lại, lỗi và hướng tiếp theo
 
 Ba lần chạy tạo ba run khác nhau, cùng checksum vì nguồn không đổi. Không overwrite và không cộng ba snapshot thành dữ liệu gấp ba. Đọc một manifest cụ thể cho phân tích.
 
 Hai lỗi thực tế đã ghi nhận:
 
-- NYC 311 HTTP 403: chuyển nguồn dự phòng, giữ failed manifest và log.
-- TLC lần đầu bị Windows giữ file handle khi đổi tên .part: đã sửa đóng ParquetFile trước rename; giữ failed manifest cũ và có regression test.
+- NYC 311 HTTP 403: chuyển nguồn dự phòng; log cũ ghi lại lần lỗi.
+- TLC lần đầu bị Windows giữ file handle khi đổi tên .part: đã sửa đóng ParquetFile trước rename và có regression test. File `.part` và manifest failed không nằm trong bản phát hành code gọn.
 
 Test tự động: **5 test PASS**, gồm giữ bytes và ba run, phản hồi rỗng/sai/header-only, Parquet đóng handle trước rename, lỗi mạng tạo failed manifest, Parquet hỏng/rỗng bị từ chối. Evidence: logs/tests.txt.
 
-Không còn blocker kỹ thuật cho chuỗi đã chạy trên máy này. Chưa kiểm chứng setup sạch trên máy thứ hai hoặc nhánh tải Python fallback 3.12.10. Raw lớn bị Git ignore nên máy clone phải tải lại; sample nhỏ được lưu trong repo.
+Chuỗi ingest và kiểm tra raw đã chạy trên máy phát triển. Chưa kiểm chứng setup sạch trên máy thứ hai hoặc nhánh tải Python fallback 3.12.10. Các commit công bố sau này chứa raw lịch sử, nên checkout GitHub hiện nay có thể kiểm tra snapshot cũ mà không phải tải lại. Các run mới vẫn được Git ignore; sample nhỏ được lưu trong repo.
 
-Buổi 7: dùng một snapshot TLC để học DataFrame/Spark SQL; kiểm tra schema, timestamp, giá cước và ngoại lệ trước khi làm phân tích nhu cầu theo giờ/khu vực. Không coi toàn bộ timestamp trong file tháng là chắc chắn thuộc tháng đó.
+Hướng tiếp theo tại thời điểm Checkpoint 2: chọn một snapshot TLC cho Spark SQL, kiểm tra schema, timestamp, giá cước và ngoại lệ trước khi tính nhu cầu theo giờ/khu vực. File tháng vẫn có thể chứa pickup timestamp ngoài tháng, nên bước lọc phạm vi phải được đo và ghi bằng chứng.
