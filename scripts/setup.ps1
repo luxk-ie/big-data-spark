@@ -24,7 +24,7 @@ try {
     if (!(Test-Path '.runtime/java/*/bin/java.exe')) {
         $assets = Invoke-RestMethod 'https://api.adoptium.net/v3/assets/latest/17/hotspot?architecture=x64&image_type=jdk&os=windows&vendor=eclipse'
         $package = $assets[0].binary.package
-        $package | ConvertTo-Json | Set-Content metadata/java_download.json -Encoding utf8
+        $package | ConvertTo-Json | Set-Content .runtime/java_download.json -Encoding utf8
         Invoke-WebRequest $package.link -OutFile .runtime/java.zip
         if ((Get-FileHash .runtime/java.zip -Algorithm SHA256).Hash.ToLower() -ne $package.checksum.ToLower()) { throw 'Java checksum mismatch' }
         Expand-Archive .runtime/java.zip -DestinationPath .runtime/java -Force
