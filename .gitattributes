@@ -1,1 +1,2 @@
 src/pipeline_tlc.py text eol=lf
+/data/reference/taxi_zone_lookup.csv -text whitespace=cr-at-eol
