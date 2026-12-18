@@ -1,0 +1,151 @@
+{
+  "status": "VERIFIED",
+  "manifest": "C:\\Users\\ACER\\Documents\\Coding\\big-data-spark\\.report-build\\cp6-final\\data\\processed\\checkpoint6\\20261216T173322872986Z\\fixture\\manifest.json",
+  "raw_sha256": "9678d79cdda555b50fd43f3f0e8d3d0d95aaa1103a27a38f8a1ce6748a1b9744",
+  "lookup_sha256": "504af6b35759face0ce711482e83869ceb3c65e833a2d976968bf6da0af4c325",
+  "raw_input_rows": 5,
+  "invalid_pickup_rows": 1,
+  "out_of_scope_rows": 1,
+  "silver_rows": 3,
+  "gold_rows": 2,
+  "gold_trip_count": 3,
+  "silver_rerun_equal": true,
+  "gold_rerun_equal": true,
+  "serving_equal": true,
+  "silver_schema": {
+    "type": "struct",
+    "fields": [
+      {
+        "name": "pickup",
+        "type": "timestamp_ntz",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "dropoff",
+        "type": "timestamp_ntz",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "pickup_date",
+        "type": "date",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "pickup_hour",
+        "type": "long",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "pickup_location_id",
+        "type": "long",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "pickup_borough",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "zone_status",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "trip_distance",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "total_amount",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "invalid_dropoff",
+        "type": "boolean",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "invalid_distance",
+        "type": "boolean",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "invalid_amount",
+        "type": "boolean",
+        "nullable": true,
+        "metadata": {}
+      }
+    ]
+  },
+  "gold_schema": {
+    "type": "struct",
+    "fields": [
+      {
+        "name": "pickup_date",
+        "type": "date",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "pickup_hour",
+        "type": "long",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "pickup_borough",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "trip_count",
+        "type": "long",
+        "nullable": true,
+        "metadata": {}
+      }
+    ]
+  },
+  "silver_layout": {
+    "bytes": 3489,
+    "files": 1
+  },
+  "gold_layout": {
+    "bytes": 1406,
+    "files": 1
+  },
+  "benchmark": {
+    "csv": {
+      "bytes": 474,
+      "files": 1,
+      "median_seconds": 0.167952
+    },
+    "parquet": {
+      "bytes": 3489,
+      "files": 1,
+      "median_seconds": 0.217345
+    }
+  },
+  "environment": {
+    "spark": "3.5.8",
+    "python": "3.12.14",
+    "master": "local[*]",
+    "shuffle_partitions": "200",
+    "csv_codec": "none",
+    "parquet_codec": "snappy",
+    "cache": "clearCache before each action",
+    "limit": "Local mode; OS cache uncontrolled; codecs differ."
+  }
+}

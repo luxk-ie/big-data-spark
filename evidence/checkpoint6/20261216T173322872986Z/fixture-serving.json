@@ -1,0 +1,14 @@
+{
+  "sql": "SELECT pickup_borough, SUM(trip_count) AS trip_count\n                 FROM pickup_demand WHERE pickup_date = DATE '2025-01-01'\n                 GROUP BY pickup_borough ORDER BY trip_count DESC, pickup_borough LIMIT 10",
+  "snapshot_sha256": "9678d79cdda555b50fd43f3f0e8d3d0d95aaa1103a27a38f8a1ce6748a1b9744",
+  "rows": [
+    {
+      "pickup_borough": "Queens",
+      "trip_count": 2
+    },
+    {
+      "pickup_borough": "Unknown (unmatched key)",
+      "trip_count": 1
+    }
+  ]
+}

@@ -13,9 +13,7 @@ __pycache__/
 .env
 # Chỉ giữ các file trong commit checkpoint; output và tài liệu nộp ở máy cục bộ.
 /submissions/
-/reports/checkpoint5.md
 /evidence/checkpoint5/
-/reports/checkpoint6.md
 /evidence/checkpoint6/
 /reports/*presentation_script.md
 /reports/quy_trinh_du_an_big_data.md

@@ -1,0 +1,7 @@
+test_id,expected,actual,status,evidence
+T01,"Silver 3; Gold 2 groups; serving Queens 2, Unknown 1","Silver 3; Gold 2; serving [{'pickup_borough': 'Queens', 'trip_count': 2}, {'pickup_borough': 'Unknown (unmatched key)', 'trip_count': 1}]",PASS,fixture-serving.json
+T02,"One negative optional amount flagged, unmatched zone retained; one null and one out-of-scope pickup excluded",flags 1; unmatched 1; null 1; outside 1,PASS,fixture-run1.json
+T03,5 raw = 1 null + 1 outside + 3 Silver = sum Gold; unique Gold grain,raw 5; Silver 3; sum Gold 3,PASS,fixture-run1.json
+T04,Silver and Gold logical equality on second build,Silver True; Gold True,PASS,fixture-run1.json
+T05,Missing manifest fails clearly; no new output,error logged; no output=True,PASS,run-log.jsonl
+T06,Recovered Gold equals T01 by grain/key/value,equal=True,PASS,fixture-recovery.json
